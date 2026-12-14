@@ -1,0 +1,21 @@
+# Java
+target/
+build/
+.gradle/
+*.class
+
+# Node / Next.js
+node_modules/
+.next/
+
+# IDE
+.idea/
+.vscode/
+
+# Segredos: NUNCA vão para o GitHub
+.env
+.env.*
+!.env.example
+
+# Dados reais: NUNCA vão para o GitHub
+dados-reais/
