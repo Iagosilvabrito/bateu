@@ -6,7 +6,7 @@ Empresas que recebem por Pix perdem horas conferindo o extrato com as cobranças
 O Bateu faz isso sozinho: regras resolvem os casos fáceis, um agente de IA investiga os
 ambíguos e explica a decisão, e o que tiver dúvida vai para um humano confirmar.
 
-> 🚧 Em construção. Acompanhe o progresso pelos commits e pelo meu LinkedIn.
+> 🚧 Em construção. Acompanhe o progresso pelos commits.
 
 ## Stack planejada
 Java 21 · Spring Boot · PostgreSQL · Spring AI · Next.js · Docker · GitHub Actions
