@@ -10,8 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class CsvStatementReaderTest {
 
@@ -63,5 +62,18 @@ class CsvStatementReaderTest {
         List<CsvTransactionRow> rows = reader.read(toInputStream(CSV));
 
         assertNull(rows.get(2).payerName());
+    }
+    @Test
+    void shouldReportLineNumberWhenAmountIsInvalid() {
+        String csv = """
+            data;valor;descricao;nome_pagador;id_transacao
+            01/12/2026;150,00;PIX RECEBIDO;Maria Souza;E0001
+            02/12/2026;abc;PIX RECEBIDO;João Lima;E0002
+            """;
+
+        CsvParseException exception = assertThrows(CsvParseException.class,
+                () -> reader.read(toInputStream(csv)));
+
+        assertEquals("Linha 3", exception.getMessage().substring(0, 7));
     }
 }
