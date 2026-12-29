@@ -23,10 +23,6 @@ public class StatementImportController {
 
     private final StatementImportService service;
 
-    /**
-     * Recebe o extrato CSV (campo "file" de um formulário multipart) e importa.
-     * Os erros viram resposta HTTP no ApiExceptionHandler.
-     */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ImportResult importStatement(@PathVariable Long companyId,
                                         @RequestParam("file") MultipartFile file) throws IOException {

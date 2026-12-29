@@ -19,11 +19,6 @@ public class StatementImportService {
     private final BankTransactionRepository repository;
     private final CompanyRepository companyRepository;
 
-    /**
-     * Lê o extrato CSV e grava as transações da empresa sem duplicar.
-     * Tudo numa transação só: se uma linha do arquivo estiver errada,
-     * nada é gravado (o arquivo inteiro é rejeitado).
-     */
     @Transactional
     public ImportResult importCsv(Long companyId, InputStream csv) {
         if (!companyRepository.existsById(companyId)) {

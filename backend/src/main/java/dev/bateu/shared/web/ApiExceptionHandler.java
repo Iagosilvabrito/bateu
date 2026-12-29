@@ -7,11 +7,6 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/**
- * Um lugar só que traduz exceções do sistema em respostas HTTP.
- * 4xx = o problema está no que o cliente mandou; 5xx = o problema é nosso.
- * A resposta segue o formato padrão "Problem Details" (RFC 9457).
- */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 

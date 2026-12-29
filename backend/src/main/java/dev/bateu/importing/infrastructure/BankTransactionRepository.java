@@ -11,13 +11,6 @@ import java.time.LocalDate;
 
 public interface BankTransactionRepository extends JpaRepository<BankTransaction, Long> {
 
-    /**
-     * Grava a transação se ela ainda não existir para a empresa.
-     * Quem decide se é duplicada é a constraint UNIQUE (company_id, external_id) da V1:
-     * com ON CONFLICT DO NOTHING o Postgres ignora a linha repetida sem dar erro.
-     *
-     * @return 1 se gravou, 0 se já existia
-     */
     @Modifying
     @Query(value = """
             INSERT INTO bank_transaction

@@ -19,11 +19,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Testa o caminho completo de uma requisição HTTP de upload:
- * controller → service → banco (Postgres do Testcontainers) → resposta JSON.
- * O MockMvc simula a requisição sem precisar subir um servidor de verdade.
- */
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 @AutoConfigureMockMvc

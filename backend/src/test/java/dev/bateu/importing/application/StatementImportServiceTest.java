@@ -18,11 +18,6 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Teste de integração: usa um Postgres de verdade (Testcontainers), porque a
- * promessa a cobrar ("não duplica") depende da constraint UNIQUE do banco.
- * O @Transactional desfaz tudo no fim de cada teste, então um não suja o outro.
- */
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 @Transactional
