@@ -1,5 +1,7 @@
 package dev.bateu.importing.application;
 
+import dev.bateu.company.CompanyNotFoundException;
+import dev.bateu.company.infrastructure.CompanyRepository;
 import dev.bateu.importing.infrastructure.BankTransactionRepository;
 import dev.bateu.importing.infrastructure.csv.CsvStatementReader;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +17,7 @@ public class StatementImportService {
 
     private final CsvStatementReader csvReader;
     private final BankTransactionRepository repository;
+    private final CompanyRepository companyRepository;
 
     /**
      * Lê o extrato CSV e grava as transações da empresa sem duplicar.
@@ -23,6 +26,10 @@ public class StatementImportService {
      */
     @Transactional
     public ImportResult importCsv(Long companyId, InputStream csv) {
+        if (!companyRepository.existsById(companyId)) {
+            throw new CompanyNotFoundException(companyId);
+        }
+
         List<CsvTransactionRow> rows = csvReader.read(csv);
 
         int imported = 0;
