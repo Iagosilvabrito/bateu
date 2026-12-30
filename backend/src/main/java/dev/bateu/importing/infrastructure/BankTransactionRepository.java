@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public interface BankTransactionRepository extends JpaRepository<BankTransaction, Long> {
 
@@ -25,4 +26,13 @@ public interface BankTransactionRepository extends JpaRepository<BankTransaction
                        @Param("amount") BigDecimal amount,
                        @Param("description") String description,
                        @Param("payerName") String payerName);
+
+    @Query(value = """
+            SELECT t.* FROM bank_transaction t
+            WHERE t.company_id = :companyId
+              AND t.amount > 0
+              AND NOT EXISTS (SELECT 1 FROM reconciliation r WHERE r.bank_transaction_id = t.id)
+            ORDER BY t.transaction_date, t.id
+            """, nativeQuery = true)
+    List<BankTransaction> findUnreconciledIncoming(@Param("companyId") Long companyId);
 }

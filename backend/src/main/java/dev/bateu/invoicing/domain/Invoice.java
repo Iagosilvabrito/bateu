@@ -31,4 +31,8 @@ public class Invoice {
     private InvoiceStatus status = InvoiceStatus.OPEN;
     @Column(name = "created_at", insertable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    public void markAsPaid() {
+        this.status = InvoiceStatus.PAID;
+    }
 }
